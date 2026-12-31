@@ -53,3 +53,4 @@ Database: run `supabase/migrations/20261223000000_report_v3.sql` once.
 npm test                                        # unit tests (labels, quotes, gating, SSRF, robots)
 npm run v3:eval -- sites.txt --runs 3           # Phase 0: interview accuracy and label stability
 ```
+# aicrawltest-v2
