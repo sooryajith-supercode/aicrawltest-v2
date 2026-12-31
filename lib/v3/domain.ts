@@ -25,6 +25,13 @@ export function emailMatchesSite(email: string, site: string): boolean {
 }
 
 /**
+ * Email step for the advanced report: visitors verify a work email before the full report. Needs
+ * RESEND_API_KEY, EMAIL_FROM and REPORT_SIGNING_SECRET in production. Set to false to skip the
+ * step and show everyone the full report.
+ */
+export const EMAIL_GATE_ENABLED: boolean = true
+
+/**
  * Testing switch: NEXT_PUBLIC_V3_SKIP_ACCESS=1 skips the email check for the advanced report, so
  * any site can be tested straight away. Ignored in production builds.
  */

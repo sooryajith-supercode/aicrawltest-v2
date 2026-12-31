@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { toView } from "./gating"
+import { EMAIL_GATE_ENABLED } from "./domain"
 import { isValidUnlockToken, tokenFromRequest } from "./tokens"
 import type { StoredReport } from "./types"
 
@@ -11,9 +12,9 @@ export function jsonError(message: string, status: number, extra?: Record<string
   return NextResponse.json({ error: message, ...extra }, { status, headers: { "Cache-Control": "no-store" } })
 }
 
-/** Report view for this request: unlocked only with a valid token for this report */
+/** Report view for this request: unlocked only with a valid token for this report, or for everyone while the email step is off */
 export function viewResponse(req: Request, report: StoredReport, extra?: Record<string, unknown>) {
-  const unlocked = isValidUnlockToken(report.id, tokenFromRequest(req))
+  const unlocked = !EMAIL_GATE_ENABLED || isValidUnlockToken(report.id, tokenFromRequest(req))
   return NextResponse.json({ report: toView(report, unlocked), ...extra }, { headers: { "Cache-Control": "no-store" } })
 }
 

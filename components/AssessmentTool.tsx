@@ -7,7 +7,7 @@ import { ReportPreview } from "@/components/ReportPreview"
 import { LoadingPromo } from "@/components/LoadingPromo"
 import { UnlockDialog } from "@/components/UnlockDialog"
 import { AccessDialog } from "@/components/v3/AccessDialog"
-import { SKIP_ACCESS, SKIP_ACCESS_GRANT, siteDomain } from "@/lib/v3/domain"
+import { EMAIL_GATE_ENABLED, SKIP_ACCESS, SKIP_ACCESS_GRANT, siteDomain } from "@/lib/v3/domain"
 import { ReportV3 } from "@/components/v3/ReportV3"
 import { useReportV3 } from "@/lib/v3/flags"
 import { buildCrawlReport } from "@/lib/crawl-data"
@@ -130,6 +130,7 @@ export function AssessmentTool({
     if (!trimmed) { setError("Please enter a URL"); return }
     if (!isValidUrl(trimmed)) { setError("Please enter a valid URL"); return }
     const normalized = trimmed.startsWith("http") ? trimmed : `https://${trimmed}`
+    if (advanced && !EMAIL_GATE_ENABLED) { setResults(null); setV3Access({}); setV3Url(normalized); return } // email step is off
     if (advanced && SKIP_ACCESS) { setResults(null); setV3Access({ grant: SKIP_ACCESS_GRANT }); setV3Url(normalized); return } // testing: no email check
     if (advanced) { setPendingUrl(normalized); return } // ask for the email first
     setV3Url(null)
